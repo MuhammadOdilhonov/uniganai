@@ -1,0 +1,241 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.login-page {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--bg-primary);
+
+    @include tablet {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .left-panel {
+        flex: 1;
+        background: radial-gradient(circle at center, #1a2a4a 0%, #000212 100%);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        padding: 2rem;
+        min-height: 300px;
+
+        // Abstract network background simulation
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(0, 122, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(94, 92, 230, 0.1) 0%, transparent 20%);
+            pointer-events: none;
+        }
+
+        .brand-content {
+            z-index: 2;
+            text-align: center;
+            max-width: 500px;
+
+            .logo-icon-large {
+                width: 80px;
+                height: 80px;
+                background: var(--primary-color);
+                border-radius: 20px;
+                margin: 0 auto 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 0 30px rgba(0, 122, 255, 0.3);
+
+                svg {
+                    color: white;
+                    width: 40px;
+                    height: 40px;
+                }
+            }
+
+            h1 {
+                font-size: 3.5rem;
+                line-height: 1.1;
+                font-weight: 800;
+                margin-bottom: 1.5rem;
+
+                @include mobile {
+                    font-size: 2.5rem;
+                }
+
+                span {
+                    display: block;
+                }
+            }
+
+            p {
+                font-size: 1.1rem;
+                color: rgba(255, 255, 255, 0.7);
+                line-height: 1.6;
+
+                @include mobile {
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+
+    .right-panel {
+        flex: 1;
+        background: var(--bg-primary); // Light gray like the screenshot
+        display: flex;
+        flex-direction: column;
+        color: var(--text-primary);
+
+        header {
+            padding: 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+
+            a:hover {
+                color: var(--primary-color);
+            }
+
+            @include mobile {
+                justify-content: center;
+                padding: 1rem;
+            }
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+
+            .login-card {
+                background: var(--bg-card);
+                padding: 3rem;
+                border-radius: 24px;
+                box-shadow: 0 10px 40px var(--shadow-color);
+                width: 100%;
+                max-width: 480px;
+
+                @include mobile {
+                    padding: 2rem;
+                }
+
+                h2 {
+                    font-size: 2rem;
+                    color: var(--text-primary);
+                    margin-bottom: 0.5rem;
+                    font-weight: 700;
+                }
+
+                .subtitle {
+                    color: var(--text-secondary);
+                    margin-bottom: 2rem;
+                    display: block;
+                }
+
+                .form-group {
+                    margin-bottom: 1.5rem;
+
+                    label {
+                        display: block;
+                        margin-bottom: 0.5rem;
+                        font-weight: 600;
+                        color: var(--text-primary);
+                        font-size: 0.9rem;
+                    }
+
+                    .input-wrapper {
+                        position: relative;
+
+                        input {
+                            width: 100%;
+                            padding: 1rem 1rem 1rem 1rem;
+                            border: 1px solid var(--border-color);
+                            border-radius: 12px;
+                            font-size: 1rem;
+                            transition: all 0.2s;
+                            outline: none;
+                            background: var(--bg-input);
+                            color: var(--text-primary);
+
+                            &:focus {
+                                border-color: var(--primary-color);
+                                box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+                            }
+                        }
+
+                        .icon {
+                            position: absolute;
+                            right: 1rem;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            color: var(--text-secondary);
+                        }
+                    }
+
+                    .forgot-link {
+                        float: right;
+                        color: var(--primary-color);
+                        font-size: 0.85rem;
+                        font-weight: 600;
+                        margin-bottom: 0.5rem;
+                    }
+                }
+
+                .submit-btn {
+                    width: 100%;
+                    background: var(--primary-color);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 12px;
+                    border: none;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    margin-top: 1rem;
+                    cursor: pointer;
+                    transition: 0.2s;
+
+                    &:hover {
+                        background: var(--primary-hover);
+                        transform: translateY(-1px);
+                        box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+                    }
+                }
+
+                .support-text {
+                    margin-top: 1.5rem;
+                    text-align: center;
+                    color: var(--text-secondary);
+                    font-size: 0.9rem;
+
+                    a {
+                        color: var(--primary-color);
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+        }
+    }
+}

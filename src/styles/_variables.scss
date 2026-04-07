@@ -1,0 +1,67 @@
+:root {
+    /* Light Theme Defaults */
+    --bg-primary: #F5F5F7;
+    --bg-secondary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #F0F0F5;
+    --text-primary: #1C1C1E;
+    --text-secondary: #8E8E93;
+    --text-tertiary: #C7C7CC;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #007AFF;
+    --primary-rgb: 0, 122, 255;
+    --bg-card-rgb: 255, 255, 255;
+    --primary-hover: #0056b3;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --warning-color: #FF9F0A;
+    --danger-color: #FF453A;
+    --accent-color: #32D74B;
+}
+
+[data-theme='dark'] {
+    /* Dark Theme Overrides */
+    --bg-primary: #000212;
+    --bg-secondary: #1C1C1E;
+    --bg-card: #1C1C1E;
+    --bg-card-rgb: 28, 28, 30;
+    --bg-input: #2C2C2E;
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(235, 235, 245, 0.6);
+    --text-tertiary: rgba(235, 235, 245, 0.3);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+// SCSS Variables
+$primary-color: var(--primary-color);
+$primary-hover: var(--primary-hover);
+$warning-color: var(--warning-color);
+$danger-color: var(--danger-color);
+$bg-dark: var(--bg-primary);
+$bg-card: var(--bg-card);
+$bg-input: var(--bg-input);
+$text-primary: var(--text-primary);
+$text-secondary: var(--text-secondary);
+$text-tertiary: var(--text-tertiary);
+
+// Shadows - mapping to variable or keeping as SCSS for complexity
+$shadow-sm: 0 4px 6px var(--shadow-color);
+$shadow-md: 0 8px 16px var(--shadow-color);
+$shadow-lg: 0 16px 32px var(--shadow-color);
+$shadow-glow: 0 0 20px rgba(0, 122, 255, 0.5);
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease-in-out;
+
+// Radius
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-pill: 50px;
+
+// Breakpoints
+$mobile: 480px;
+$tablet: 768px;
+$desktop: 1024px;

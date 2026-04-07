@@ -1,0 +1,415 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.subject-selection {
+    padding: 2rem 0;
+    min-height: calc(100vh - 70px);
+    background: #F9FAFB;
+
+    .header-top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: none;
+            color: #8E8E93;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+
+            &:hover {
+                color: #1C1C1E;
+            }
+        }
+
+        .btn-add-subject {
+            background: #007AFF;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);
+            transition: transform 0.2s, background 0.2s;
+
+            &:hover {
+                background: #0056D2;
+                transform: translateY(-2px);
+            }
+        }
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 4rem;
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1C1C1E;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #8E8E93;
+        }
+    }
+
+    .subjects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+
+        @include mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .subject-card-new {
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1px solid #F2F2F7;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        min-height: 250px;
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            border-color: #007AFF;
+        }
+
+        &.is-static {
+            border: 1px dashed #FF9500;
+            background: rgba(255, 149, 0, 0.01);
+        }
+
+        .static-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 0.7rem;
+            color: #FF9500;
+            background: rgba(255, 149, 0, 0.1);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .card-header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+
+            .card-icon {
+                width: 56px;
+                height: 56px;
+                background: rgba(0, 122, 255, 0.08);
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #007AFF;
+                margin-bottom: 0; // Removed margin bottom as it is now in header-actions
+                font-size: 1.5rem;
+
+                .emoji-icon {
+                    font-size: 1.8rem;
+                }
+            }
+
+            .delete-mini-btn {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: #F2F2F7;
+                border: none;
+                color: #8E8E93;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                opacity: 0;
+                transition: all 0.2s;
+
+                &:hover {
+                    background: #FF3B30;
+                    color: white;
+                }
+            }
+        }
+
+        &:hover {
+            .card-header-actions .delete-mini-btn {
+                opacity: 1;
+            }
+        }
+
+        .card-info {
+            h3 {
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: #1C1C1E;
+                margin-bottom: 0.5rem;
+            }
+
+            .status-text {
+                font-size: 0.9rem;
+                color: #8E8E93;
+                background: #F2F2F7;
+                display: inline-block;
+                padding: 0.2rem 0.6rem;
+                border-radius: 6px;
+                margin-bottom: 1rem;
+            }
+        }
+
+        .card-footer {
+            margin-top: auto;
+            border-top: 1px solid #F2F2F7;
+            padding-top: 1.2rem;
+
+            .semesters-list {
+                font-size: 0.85rem;
+                color: #8E8E93;
+            }
+        }
+    }
+}
+
+/* Modal Redesign */
+.modal-overlay-new {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-content {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+
+    .modal-header {
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #F2F2F7;
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1C1C1E;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #C7C7CC;
+            cursor: pointer;
+
+            &:hover {
+                color: #1C1C1E;
+            }
+        }
+    }
+
+    form {
+        padding: 2rem;
+
+        .form-group {
+            margin-bottom: 1.5rem;
+
+            label {
+                display: block;
+                font-weight: 600;
+                margin-bottom: 0.8rem;
+                color: #1C1C1E;
+                text-align: center;
+            }
+
+            input,
+            select {
+                width: 100%;
+                padding: 1rem;
+                border-radius: 12px;
+                border: 1px solid #E5E5EA;
+                background: #F9FAFB;
+                font-size: 1rem;
+                transition: border-color 0.2s;
+
+                &:focus {
+                    outline: none;
+                    border-color: #007AFF;
+                }
+            }
+
+            select {
+                appearance: none;
+                background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+                background-repeat: no-repeat;
+                background-position: right 1rem center;
+                background-size: 1em;
+            }
+        }
+
+        .semester-grid-select {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+
+            .sem-box {
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #F2F2F7;
+                border-radius: 10px;
+                font-weight: 600;
+                cursor: pointer;
+                border: 2px solid transparent;
+                transition: all 0.2s;
+
+                &.active {
+                    background: #FFFFFF;
+                    border-color: #007AFF;
+                    color: #007AFF;
+                    box-shadow: 0 4px 10px rgba(0, 122, 255, 0.1);
+                }
+            }
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+
+            button {
+                flex: 1;
+                padding: 1rem;
+                border-radius: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .btn-cancel {
+                background: #F2F2F7;
+                border: none;
+                color: #8E8E93;
+
+                &:hover {
+                    background: #E5E5EA;
+                }
+            }
+
+            .btn-submit {
+                background: #007AFF;
+                border: none;
+                color: white;
+
+                &:hover {
+                    background: #0056D2;
+                }
+            }
+        }
+    }
+}
+
+[data-theme='dark'] {
+    .subject-selection {
+        background: #1C1C1E;
+    }
+
+    .section-title h1 {
+        color: #FFFFFF;
+    }
+
+    .subject-card-new {
+        background: #2C2C2E;
+        border-color: #3A3A3C;
+
+        .card-info h3 {
+            color: #FFFFFF;
+        }
+
+        .card-info .status-text {
+            background: #3A3A3C;
+        }
+
+        .card-footer {
+            border-color: #3A3A3C;
+        }
+    }
+
+    .modal-content {
+        background: #1C1C1E;
+
+        .modal-header {
+            border-color: #2C2C2E;
+
+            h2 {
+                color: #FFFFFF;
+            }
+        }
+
+        form {
+
+            input,
+            select {
+                background: #2C2C2E;
+                border-color: #3A3A3C;
+                color: white;
+            }
+
+            .semester-grid-select .sem-box {
+                background: #2C2C2E;
+                color: white;
+
+                &.active {
+                    border-color: #007AFF;
+                    color: #007AFF;
+                    background: #1C1C1E;
+                }
+            }
+
+            .modal-footer .btn-cancel {
+                background: #2C2C2E;
+                color: #8E8E93;
+            }
+        }
+    }
+}

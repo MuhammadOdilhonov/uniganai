@@ -1,0 +1,117 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.semester-selection {
+    padding: 2rem 0;
+    min-height: calc(100vh - 70px);
+    background: #F9FAFB;
+
+    .header-top-nav {
+        margin-bottom: 3rem;
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: none;
+            color: #8E8E93;
+            font-weight: 500;
+            cursor: pointer;
+
+            &:hover {
+                color: #1C1C1E;
+            }
+        }
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 4rem;
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1C1C1E;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #8E8E93;
+        }
+    }
+
+    .semesters-grid-new {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        max-width: 1000px;
+        margin: 0 auto;
+
+        @include mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .semester-card-new {
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 3rem 1.5rem;
+        text-align: center;
+        border: 1px solid transparent;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            border-color: #007AFF;
+
+            .sem-number {
+                color: #007AFF;
+                opacity: 1;
+            }
+        }
+
+        .sem-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #E5E5EA;
+            line-height: 1;
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+            opacity: 0.7;
+        }
+
+        .sem-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1C1C1E;
+        }
+    }
+}
+
+[data-theme='dark'] {
+    .semester-selection {
+        background: #1C1C1E;
+    }
+
+    .section-title h1 {
+        color: #FFFFFF;
+    }
+
+    .semester-card-new {
+        background: #2C2C2E;
+
+        .sem-number {
+            color: #3A3A3C;
+        }
+
+        .sem-label {
+            color: #FFFFFF;
+        }
+    }
+}
